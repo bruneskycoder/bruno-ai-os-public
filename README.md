@@ -15,6 +15,25 @@ Lo armé para trabajar con un plan de suscripción de Claude sin posibilidad de 
 3. **Quien lee contenido externo no escribe.** Los subagentes tienen permisos separados, y una prueba falla si esa separación se rompe.
 4. **Si importa, está en un archivo.** Las decisiones quedan como ADR y el estado entre sesiones, en documentos.
 
+## Cómo funciona
+
+```mermaid
+flowchart LR
+  D["Director Bruno"] --> O["Claude Code orquestador"]
+  C["AGENTS.md contrato"] --> O
+  R[".claude/rules reglas"] --> O
+  S[".claude/skills capacidades"] --> O
+  A["docs/decisions ADR"] --> O
+  M["COST_MODEL.md costos"] --> O
+  O --> B["Construir"]
+  B --> T["Probar"]
+  T --> V["Revisar"]
+  V --> F["Corregir"]
+  F --> W["Documentar"]
+  W --> AU["Autorización del Director entre fases"]
+  AU --> D
+```
+
 ## Por dónde entrar
 
 | Si querés… | Leé |
